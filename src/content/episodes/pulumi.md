@@ -8,7 +8,6 @@ signals: ['traces']
 docs: 'https://www.pulumi.com/docs/iac/cli/commands/pulumi_up/'
 verified: '2026-11-26'
 video: 'https://www.youtube-nocookie.com/embed/45ZvrwXWui4'
-hidden: true
 ---
 
 ## Switch it on
