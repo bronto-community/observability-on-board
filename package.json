@@ -16,5 +16,8 @@
   },
   "devDependencies": {
     "@iconify-json/lucide": "^1.2.126"
+  },
+  "overrides": {
+    "path-to-regexp": "^6.3.0"
   }
 }
