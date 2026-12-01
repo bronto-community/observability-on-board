@@ -48,14 +48,15 @@ This assumes a Collector listening on `localhost:4318`; the
 <div class="ship ship-custom">
 
 This uses the endpoint and auth header you saved in the
-[setup guide](/setup/#custom).
+[setup guide](/setup/#custom). Pulumi turns query parameters into headers and decodes
+them, so `jq` percent-encodes the header first; a raw `+`, `&` or `#` would change it.
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OTEL="YOUR_OTLP_ENDPOINT"
-OTEL+="?YOUR_AUTH_HEADER=YOUR_AUTH_VALUE"
+OTEL+="?$(jq -rn --arg h 'YOUR_AUTH_HEADER' --arg v 'YOUR_AUTH_VALUE' '"\($h|@uri)=\($v|@uri)"')"
 pulumi up --stack production \
   --yes --skip-preview \
   --otel-traces "$OTEL"
