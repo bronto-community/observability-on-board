@@ -99,19 +99,10 @@ attributes ride on metrics and events, and trace-context propagation. Delete wha
 don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
 every variable.
 
-In Bronto, `service.namespace` names the collection, so the logs land in
-`dev-tooling/claude-code`.
-
 </div>
 
-Use an API key that can only ingest. The file can't expand shell variables, so the
-key sits there in plain text; to keep it out, set `otelHeadersHelper` to a script
-that prints the headers as JSON, for example one that reads the key from the macOS
-keychain. `x-bronto-dataset` names the dataset.
-
-In traces, `user.email`, `session.id` and the `vcs.*` repository attributes are span
-attributes, not resource attributes: filter on `Span:user.email`, not
-`Resource:user.email`.
+The file can't expand shell variables, so paste the key literally. `x-bronto-dataset`
+names the dataset.
 
 </div>
 <div class="ship ship-collector">
