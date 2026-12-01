@@ -18,11 +18,18 @@ Add this to `~/.claude/settings.json`. Every session from the next one on export
 metrics, events and traces. Traces are beta; `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA`
 opts in.
 
+`OTEL_LOG_TOOL_DETAILS` records each tool call's arguments: file paths, Bash
+commands, URLs, agent types, skill and MCP tool names. Most questions about usage
+need them. What tools return and what Claude replies stay out. The repository and
+host settings split usage by project and by machine. Despite its name,
+`OTEL_METRICS_INCLUDE_REPOSITORY` tags events and spans too; the tags appear when
+Claude runs in a git repository with an `origin` remote.
+
 <div class="ship ship-bronto">
 
 <div class="knob-tabs">
   <button data-knob="basic" aria-pressed="true">Essentials</button>
-  <button data-knob="full" aria-pressed="false">+16 more options</button>
+  <button data-knob="full" aria-pressed="false">+15 more options</button>
 </div>
 
 <div class="knob-basic">
@@ -37,7 +44,11 @@ opts in.
     "OTEL_TRACES_EXPORTER": "otlp",
     "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "https://ingestion.eu.bronto.io",
-    "OTEL_EXPORTER_OTLP_HEADERS": "x-bronto-api-key=<BRONTO_API_KEY>,x-bronto-dataset=claude-code"
+    "OTEL_EXPORTER_OTLP_HEADERS": "x-bronto-api-key=<BRONTO_API_KEY>,x-bronto-dataset=claude-code",
+
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_METRICS_INCLUDE_REPOSITORY": "true",
+    "OTEL_RESOURCE_INCLUDE_HOST": "1"
   }
 }
 ```
@@ -57,45 +68,48 @@ opts in.
     "OTEL_EXPORTER_OTLP_ENDPOINT": "https://ingestion.eu.bronto.io",
     "OTEL_EXPORTER_OTLP_HEADERS": "x-bronto-api-key=<BRONTO_API_KEY>,x-bronto-dataset=claude-code",
 
-    "OTEL_METRIC_EXPORT_INTERVAL": "10000",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_METRICS_INCLUDE_REPOSITORY": "true",
+    "OTEL_RESOURCE_INCLUDE_HOST": "1",
+
+    "OTEL_METRIC_EXPORT_INTERVAL": "60000",
     "OTEL_LOGS_EXPORT_INTERVAL": "5000",
     "OTEL_TRACES_EXPORT_INTERVAL": "5000",
 
     "OTEL_LOG_USER_PROMPTS": "0",
     "OTEL_LOG_ASSISTANT_RESPONSES": "0",
-    "OTEL_LOG_TOOL_DETAILS": "0",
     "OTEL_LOG_TOOL_CONTENT": "0",
     "OTEL_LOG_RAW_API_BODIES": "0",
-    "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH": "1048576",
+    "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH": "61440",
 
     "OTEL_METRICS_INCLUDE_SESSION_ID": "true",
     "OTEL_METRICS_INCLUDE_VERSION": "true",
-    "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": "true",
+    "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": "false",
     "OTEL_METRICS_INCLUDE_ENTRYPOINT": "true",
     "OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES": "true",
+    "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=dev-tooling",
 
-    "CLAUDE_CODE_PROPAGATE_TRACEPARENT": "1",
-    "CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL": "1"
+    "CLAUDE_CODE_PROPAGATE_TRACEPARENT": "1"
   }
 }
 ```
 
-The groups after the destination: export cadence, what event content is captured,
-which attributes ride on metrics, and trace-context propagation. Delete what you
+The groups after the essentials: export cadence, which content is captured, which
+attributes ride on metrics and events, and trace-context propagation. Delete what you
 don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
 every variable.
 
 </div>
 
-The file can't expand shell variables, so paste the key literally and use one that
-can only ingest. `x-bronto-dataset` names the dataset.
+The file can't expand shell variables, so paste the key literally. `x-bronto-dataset`
+names the dataset.
 
 </div>
 <div class="ship ship-collector">
 
 <div class="knob-tabs">
   <button data-knob="basic" aria-pressed="true">Essentials</button>
-  <button data-knob="full" aria-pressed="false">+16 more options</button>
+  <button data-knob="full" aria-pressed="false">+15 more options</button>
 </div>
 
 <div class="knob-basic">
@@ -109,7 +123,11 @@ can only ingest. `x-bronto-dataset` names the dataset.
     "OTEL_LOGS_EXPORTER": "otlp",
     "OTEL_TRACES_EXPORTER": "otlp",
     "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
-    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318"
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318",
+
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_METRICS_INCLUDE_REPOSITORY": "true",
+    "OTEL_RESOURCE_INCLUDE_HOST": "1"
   }
 }
 ```
@@ -128,31 +146,34 @@ can only ingest. `x-bronto-dataset` names the dataset.
     "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "http://localhost:4318",
 
-    "OTEL_METRIC_EXPORT_INTERVAL": "10000",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_METRICS_INCLUDE_REPOSITORY": "true",
+    "OTEL_RESOURCE_INCLUDE_HOST": "1",
+
+    "OTEL_METRIC_EXPORT_INTERVAL": "60000",
     "OTEL_LOGS_EXPORT_INTERVAL": "5000",
     "OTEL_TRACES_EXPORT_INTERVAL": "5000",
 
     "OTEL_LOG_USER_PROMPTS": "0",
     "OTEL_LOG_ASSISTANT_RESPONSES": "0",
-    "OTEL_LOG_TOOL_DETAILS": "0",
     "OTEL_LOG_TOOL_CONTENT": "0",
     "OTEL_LOG_RAW_API_BODIES": "0",
-    "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH": "1048576",
+    "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH": "61440",
 
     "OTEL_METRICS_INCLUDE_SESSION_ID": "true",
     "OTEL_METRICS_INCLUDE_VERSION": "true",
-    "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": "true",
+    "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": "false",
     "OTEL_METRICS_INCLUDE_ENTRYPOINT": "true",
     "OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES": "true",
+    "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=dev-tooling",
 
-    "CLAUDE_CODE_PROPAGATE_TRACEPARENT": "1",
-    "CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL": "1"
+    "CLAUDE_CODE_PROPAGATE_TRACEPARENT": "1"
   }
 }
 ```
 
-The groups after the destination: export cadence, what event content is captured,
-which attributes ride on metrics, and trace-context propagation. Delete what you
+The groups after the essentials: export cadence, which content is captured, which
+attributes ride on metrics and events, and trace-context propagation. Delete what you
 don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
 every variable.
 
@@ -169,7 +190,7 @@ This uses the endpoint and auth header you saved in the
 
 <div class="knob-tabs">
   <button data-knob="basic" aria-pressed="true">Essentials</button>
-  <button data-knob="full" aria-pressed="false">+16 more options</button>
+  <button data-knob="full" aria-pressed="false">+15 more options</button>
 </div>
 
 <div class="knob-basic">
@@ -184,7 +205,11 @@ This uses the endpoint and auth header you saved in the
     "OTEL_TRACES_EXPORTER": "otlp",
     "OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
     "OTEL_EXPORTER_OTLP_HEADERS": "YOUR_AUTH_HEADER=YOUR_AUTH_VALUE",
-    "OTEL_EXPORTER_OTLP_ENDPOINT": "YOUR_OTLP_ENDPOINT"
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "YOUR_OTLP_ENDPOINT",
+
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_METRICS_INCLUDE_REPOSITORY": "true",
+    "OTEL_RESOURCE_INCLUDE_HOST": "1"
   }
 }
 ```
@@ -204,31 +229,34 @@ This uses the endpoint and auth header you saved in the
     "OTEL_EXPORTER_OTLP_HEADERS": "YOUR_AUTH_HEADER=YOUR_AUTH_VALUE",
     "OTEL_EXPORTER_OTLP_ENDPOINT": "YOUR_OTLP_ENDPOINT",
 
-    "OTEL_METRIC_EXPORT_INTERVAL": "10000",
+    "OTEL_LOG_TOOL_DETAILS": "1",
+    "OTEL_METRICS_INCLUDE_REPOSITORY": "true",
+    "OTEL_RESOURCE_INCLUDE_HOST": "1",
+
+    "OTEL_METRIC_EXPORT_INTERVAL": "60000",
     "OTEL_LOGS_EXPORT_INTERVAL": "5000",
     "OTEL_TRACES_EXPORT_INTERVAL": "5000",
 
     "OTEL_LOG_USER_PROMPTS": "0",
     "OTEL_LOG_ASSISTANT_RESPONSES": "0",
-    "OTEL_LOG_TOOL_DETAILS": "0",
     "OTEL_LOG_TOOL_CONTENT": "0",
     "OTEL_LOG_RAW_API_BODIES": "0",
-    "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH": "1048576",
+    "CLAUDE_CODE_OTEL_CONTENT_MAX_LENGTH": "61440",
 
     "OTEL_METRICS_INCLUDE_SESSION_ID": "true",
     "OTEL_METRICS_INCLUDE_VERSION": "true",
-    "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": "true",
+    "OTEL_METRICS_INCLUDE_ACCOUNT_UUID": "false",
     "OTEL_METRICS_INCLUDE_ENTRYPOINT": "true",
     "OTEL_METRICS_INCLUDE_RESOURCE_ATTRIBUTES": "true",
+    "OTEL_RESOURCE_ATTRIBUTES": "service.namespace=dev-tooling",
 
-    "CLAUDE_CODE_PROPAGATE_TRACEPARENT": "1",
-    "CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL": "1"
+    "CLAUDE_CODE_PROPAGATE_TRACEPARENT": "1"
   }
 }
 ```
 
-The groups after the destination: export cadence, what event content is captured,
-which attributes ride on metrics, and trace-context propagation. Delete what you
+The groups after the essentials: export cadence, which content is captured, which
+attributes ride on metrics and events, and trace-context propagation. Delete what you
 don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
 every variable.
 
