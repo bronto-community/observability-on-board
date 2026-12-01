@@ -95,19 +95,9 @@ Claude runs in a git repository with an `origin` remote.
 ```
 
 The groups after the essentials: export cadence, which content is captured, which
-attributes ride on metrics and events, and trace-context propagation. Metrics go out
-every 60 seconds, the default; dashboards don't need more points. The content limit
-stays at its 60 KB default, sized for backends that cap attribute values at 64 KB.
-The account UUID is off because `user.id` and `user.email` already identify the
-user. Set `service.namespace` to your team's name. Delete what you don't want; the
-[docs](https://code.claude.com/docs/en/monitoring-usage) describe every variable.
-
-Claude Code hands each Bash command a `TRACEPARENT`, so the command's spans can join
-the session's trace; `CLAUDE_CODE_PROPAGATE_TRACEPARENT` keeps that on behind a custom
-`ANTHROPIC_BASE_URL`. Claude Code doesn't pass `OTEL_*` variables to those commands,
-so a tool also needs the endpoint, for example from a SessionStart hook that writes
-exports to `CLAUDE_ENV_FILE`. The tool has to speak OpenTelemetry itself or run under
-a wrapper such as otel-cli.
+attributes ride on metrics and events, and trace-context propagation. Delete what you
+don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
+every variable.
 
 In Bronto, `service.namespace` names the collection, so the logs land in
 `dev-tooling/claude-code`.
@@ -192,19 +182,9 @@ attributes, not resource attributes: filter on `Span:user.email`, not
 ```
 
 The groups after the essentials: export cadence, which content is captured, which
-attributes ride on metrics and events, and trace-context propagation. Metrics go out
-every 60 seconds, the default; dashboards don't need more points. The content limit
-stays at its 60 KB default, sized for backends that cap attribute values at 64 KB.
-The account UUID is off because `user.id` and `user.email` already identify the
-user. Set `service.namespace` to your team's name. Delete what you don't want; the
-[docs](https://code.claude.com/docs/en/monitoring-usage) describe every variable.
-
-Claude Code hands each Bash command a `TRACEPARENT`, so the command's spans can join
-the session's trace; `CLAUDE_CODE_PROPAGATE_TRACEPARENT` keeps that on behind a custom
-`ANTHROPIC_BASE_URL`. Claude Code doesn't pass `OTEL_*` variables to those commands,
-so a tool also needs the endpoint, for example from a SessionStart hook that writes
-exports to `CLAUDE_ENV_FILE`. The tool has to speak OpenTelemetry itself or run under
-a wrapper such as otel-cli.
+attributes ride on metrics and events, and trace-context propagation. Delete what you
+don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
+every variable.
 
 </div>
 
@@ -285,19 +265,9 @@ This uses the endpoint and auth header you saved in the
 ```
 
 The groups after the essentials: export cadence, which content is captured, which
-attributes ride on metrics and events, and trace-context propagation. Metrics go out
-every 60 seconds, the default; dashboards don't need more points. The content limit
-stays at its 60 KB default, sized for backends that cap attribute values at 64 KB.
-The account UUID is off because `user.id` and `user.email` already identify the
-user. Set `service.namespace` to your team's name. Delete what you don't want; the
-[docs](https://code.claude.com/docs/en/monitoring-usage) describe every variable.
-
-Claude Code hands each Bash command a `TRACEPARENT`, so the command's spans can join
-the session's trace; `CLAUDE_CODE_PROPAGATE_TRACEPARENT` keeps that on behind a custom
-`ANTHROPIC_BASE_URL`. Claude Code doesn't pass `OTEL_*` variables to those commands,
-so a tool also needs the endpoint, for example from a SessionStart hook that writes
-exports to `CLAUDE_ENV_FILE`. The tool has to speak OpenTelemetry itself or run under
-a wrapper such as otel-cli.
+attributes ride on metrics and events, and trace-context propagation. Delete what you
+don't want; the [docs](https://code.claude.com/docs/en/monitoring-usage) describe
+every variable.
 
 </div>
 
