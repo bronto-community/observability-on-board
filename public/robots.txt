@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://observability-on-board.vercel.app/sitemap-index.xml
+Sitemap: https://observability-on-board.bronto.live/sitemap-index.xml
