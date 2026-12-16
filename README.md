@@ -4,7 +4,7 @@ The **Observability on Board** video series, in copy-pasteable form: switching o
 OpenTelemetry support tools already ship, using the configuration surfaces they already
 have.
 
-**Website: https://observability-on-board.vercel.app**
+**Website: https://observability-on-board.bronto.live**
 
 Built with ❤️ at [Bronto](https://bronto.io).
 

@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 
 export const prerender = false;
 
-const SITE = 'https://observability-on-board.vercel.app';
+const SITE = 'https://observability-on-board.bronto.live';
 const SHIPS = ['bronto', 'collector', 'custom'] as const;
 const SHIP_TITLE: Record<string, string> = {
   bronto: 'Bronto',

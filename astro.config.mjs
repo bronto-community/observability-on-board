@@ -15,9 +15,9 @@ const hiddenEpisodes = readdirSync(EPISODE_DIR)
   .map((f) => f.replace(/\.md$/, ''));
 
 export default defineConfig({
-  // If a custom domain ever replaces this, canonicals, OG URLs, the sitemap
+  // If the domain ever changes again, canonicals, OG URLs, the sitemap
   // and robots.txt all bake this value in.
-  site: 'https://observability-on-board.vercel.app',
+  site: 'https://observability-on-board.bronto.live',
   // The site is static; the adapter exists for the one server route, /get/[slug].
   adapter: vercel(),
   integrations: [
